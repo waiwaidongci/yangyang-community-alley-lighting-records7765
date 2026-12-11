@@ -1,0 +1,782 @@
+[
+  {
+    "action": "open-evidence-shelf",
+    "data": {
+      "shelf": "reading-room",
+      "clock": 10
+    },
+    "expect": {
+      "clock": 10
+    }
+  },
+  {
+    "action": "register-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "expected_epoch": 0,
+      "expires": 80,
+      "role": "editor",
+      "channels": [
+        "residents"
+      ],
+      "scopes": [
+        "published"
+      ],
+      "sponsor": "none"
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "stage-alley-notice-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-1",
+          "record": {
+            "heading": "果园里改线公开告示第 7 版",
+            "quotation": "受公告影响灯柱为 L41、L42、L47，时间窗 1210 至 1258 小时。",
+            "kind": "public-notice",
+            "district": "mill-quarter",
+            "alley": "orchard-lane",
+            "aliases": [
+              "果园里 4 弄",
+              "orchard 4 lane"
+            ],
+            "campaign": "autumn-notices",
+            "notice": 7,
+            "lamps": [
+              "L41",
+              "L42",
+              "L47"
+            ],
+            "recorded_count": 3,
+            "hours": [
+              1210,
+              1258
+            ]
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "第 7 版居民图例键",
+            "quotation": "图例圈出的公开标识为 L41、L42、L47。",
+            "kind": "diagram-key",
+            "district": "mill-quarter",
+            "alley": "orchard-lane",
+            "aliases": [
+              "果园里 4 弄",
+              "orchard 4 lane"
+            ],
+            "campaign": "autumn-notices",
+            "notice": 7,
+            "lamps": [
+              "L41",
+              "L42",
+              "L47"
+            ],
+            "recorded_count": 3,
+            "hours": [
+              1210,
+              1258
+            ]
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "damaged-import",
+          "record": {
+            "heading": "果园里改线公开告示第 7 版",
+            "quotation": "受公告影响灯柱为 L41、L42、L47，时间窗 1210 至 1258 小时。",
+            "kind": "public-notice",
+            "district": "mill-quarter",
+            "alley": "orchard-lane",
+            "aliases": [
+              "果园里 4 弄",
+              "orchard 4 lane"
+            ],
+            "campaign": "autumn-notices",
+            "notice": 7,
+            "lamps": [
+              "L42",
+              "L42"
+            ],
+            "recorded_count": 3,
+            "hours": [
+              1210,
+              1258
+            ]
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2,
+      "rejected": [
+        {
+          "row": 3,
+          "reason": "invalid_change"
+        }
+      ]
+    }
+  },
+  {
+    "action": "stage-alley-notice-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-1",
+          "record": {
+            "heading": "果园里改线公开告示第 7 版",
+            "quotation": "受公告影响灯柱为 L41、L42、L47，时间窗 1210 至 1258 小时。",
+            "kind": "public-notice",
+            "district": "mill-quarter",
+            "alley": "orchard-lane",
+            "aliases": [
+              "果园里 4 弄",
+              "orchard 4 lane"
+            ],
+            "campaign": "autumn-notices",
+            "notice": 7,
+            "lamps": [
+              "L41",
+              "L42",
+              "L47"
+            ],
+            "recorded_count": 3,
+            "hours": [
+              1210,
+              1258
+            ]
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "第 7 版居民图例键",
+            "quotation": "图例圈出的公开标识为 L41、L42、L47。",
+            "kind": "diagram-key",
+            "district": "mill-quarter",
+            "alley": "orchard-lane",
+            "aliases": [
+              "果园里 4 弄",
+              "orchard 4 lane"
+            ],
+            "campaign": "autumn-notices",
+            "notice": 7,
+            "lamps": [
+              "L41",
+              "L42",
+              "L47"
+            ],
+            "recorded_count": 3,
+            "hours": [
+              1210,
+              1258
+            ]
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "damaged-import",
+          "record": {
+            "heading": "果园里改线公开告示第 7 版",
+            "quotation": "受公告影响灯柱为 L41、L42、L47，时间窗 1210 至 1258 小时。",
+            "kind": "public-notice",
+            "district": "mill-quarter",
+            "alley": "orchard-lane",
+            "aliases": [
+              "果园里 4 弄",
+              "orchard 4 lane"
+            ],
+            "campaign": "autumn-notices",
+            "notice": 7,
+            "lamps": [
+              "L42",
+              "L42"
+            ],
+            "recorded_count": 3,
+            "hours": [
+              1210,
+              1258
+            ]
+          }
+        }
+      ]
+    },
+    "expect": {
+      "replayed": true
+    }
+  },
+  {
+    "action": "publish-alley-notice-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "explain-alley-notice",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "residents",
+      "query": {
+        "words": "果园灯柱 公开告示",
+        "district": "mill-quarter",
+        "alley_hint": "果园里 4 弄",
+        "campaign": "autumn-notices",
+        "lamp": "L42",
+        "hour": 1224
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "resident_notice_ready",
+        "issuable": true,
+        "notice": 7,
+        "lamp": "L42",
+        "alley": "orchard-lane",
+        "hours": [
+          1210,
+          1258
+        ],
+        "during_notice": true,
+        "diagnostic": {
+          "metric": "notice-diagram-lamp-reconciliation",
+          "expected": {
+            "affected_lamps": 3,
+            "window_variants": 1
+          },
+          "observed": {
+            "notice_lamps": 3,
+            "diagram_lamps": 3,
+            "shared_lamps": 3,
+            "notice_only": [],
+            "diagram_only": [],
+            "window_variants": 1
+          },
+          "failed": []
+        }
+      },
+      "edition": "morning-edition"
+    }
+  },
+  {
+    "action": "open-alley-notice-question",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "residents",
+      "query": {
+        "words": "果园灯柱 公开告示",
+        "district": "mill-quarter",
+        "alley_hint": "果园里 4 弄",
+        "campaign": "autumn-notices",
+        "lamp": "L42",
+        "hour": 1224
+      },
+      "file": "counter-question-12"
+    },
+    "expect": {
+      "turn": 1,
+      "decision": {
+        "state": "resident_notice_ready",
+        "issuable": true,
+        "notice": 7,
+        "lamp": "L42",
+        "alley": "orchard-lane",
+        "hours": [
+          1210,
+          1258
+        ],
+        "during_notice": true,
+        "diagnostic": {
+          "metric": "notice-diagram-lamp-reconciliation",
+          "expected": {
+            "affected_lamps": 3,
+            "window_variants": 1
+          },
+          "observed": {
+            "notice_lamps": 3,
+            "diagram_lamps": 3,
+            "shared_lamps": 3,
+            "notice_only": [],
+            "diagram_only": [],
+            "window_variants": 1
+          },
+          "failed": []
+        }
+      }
+    }
+  },
+  {
+    "action": "prepare-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12",
+      "turn": 1
+    },
+    "expect": {
+      "status": "pending"
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12"
+    },
+    "expect": {
+      "status": "issued"
+    }
+  },
+  {
+    "action": "stage-alley-notice-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 1,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "第 7 版居民图例键",
+            "quotation": "第 7 版送审图例显示 L41、L42、L49。",
+            "kind": "diagram-key",
+            "district": "mill-quarter",
+            "alley": "orchard-lane",
+            "aliases": [
+              "果园里 4 弄",
+              "orchard 4 lane"
+            ],
+            "campaign": "autumn-notices",
+            "notice": 7,
+            "lamps": [
+              "L41",
+              "L42",
+              "L49"
+            ],
+            "recorded_count": 3,
+            "hours": [
+              1210,
+              1258
+            ]
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "explain-alley-notice",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "residents",
+      "query": {
+        "words": "果园灯柱 公开告示",
+        "district": "mill-quarter",
+        "alley_hint": "果园里 4 弄",
+        "campaign": "autumn-notices",
+        "lamp": "L42",
+        "hour": 1224
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "resident_notice_ready",
+        "issuable": true,
+        "notice": 7,
+        "lamp": "L42",
+        "alley": "orchard-lane",
+        "hours": [
+          1210,
+          1258
+        ],
+        "during_notice": true,
+        "diagnostic": {
+          "metric": "notice-diagram-lamp-reconciliation",
+          "expected": {
+            "affected_lamps": 3,
+            "window_variants": 1
+          },
+          "observed": {
+            "notice_lamps": 3,
+            "diagram_lamps": 3,
+            "shared_lamps": 3,
+            "notice_only": [],
+            "diagram_only": [],
+            "window_variants": 1
+          },
+          "failed": []
+        }
+      },
+      "generation": 1
+    }
+  },
+  {
+    "action": "publish-alley-notice-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2
+    }
+  },
+  {
+    "action": "read-current-evidence",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1
+    },
+    "expect": {
+      "changed": true,
+      "decision": {
+        "state": "lamp_register_mismatch",
+        "issuable": false,
+        "notice": 7,
+        "diagnostic": {
+          "metric": "notice-diagram-lamp-reconciliation",
+          "expected": {
+            "affected_lamps": 3,
+            "window_variants": 1
+          },
+          "observed": {
+            "notice_lamps": 3,
+            "diagram_lamps": 3,
+            "shared_lamps": 2,
+            "notice_only": [
+              "L47"
+            ],
+            "diagram_only": [
+              "L49"
+            ],
+            "window_variants": 1
+          },
+          "failed": [
+            "lamp_scope"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12"
+    },
+    "error": 410
+  },
+  {
+    "action": "diagnose-alley-lamp-scope",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "residents",
+      "query": {
+        "words": "果园灯柱 公开告示",
+        "district": "mill-quarter",
+        "alley_hint": "果园里 4 弄",
+        "campaign": "autumn-notices",
+        "lamp": "L42",
+        "hour": 1224
+      }
+    },
+    "expect": {
+      "diagnostic": {
+        "metric": "notice-diagram-lamp-reconciliation",
+        "expected": {
+          "affected_lamps": 3,
+          "window_variants": 1
+        },
+        "observed": {
+          "notice_lamps": 3,
+          "diagram_lamps": 3,
+          "shared_lamps": 2,
+          "notice_only": [
+            "L47"
+          ],
+          "diagram_only": [
+            "L49"
+          ],
+          "window_variants": 1
+        },
+        "failed": [
+          "lamp_scope"
+        ]
+      },
+      "issuable": false
+    }
+  },
+  {
+    "action": "record-evidence-diagnostic",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1,
+      "check": "reference-reconciliation"
+    },
+    "expect": {
+      "diagnostic": {
+        "metric": "notice-diagram-lamp-reconciliation",
+        "expected": {
+          "affected_lamps": 3,
+          "window_variants": 1
+        },
+        "observed": {
+          "notice_lamps": 3,
+          "diagram_lamps": 3,
+          "shared_lamps": 2,
+          "notice_only": [
+            "L47"
+          ],
+          "diagram_only": [
+            "L49"
+          ],
+          "window_variants": 1
+        },
+        "failed": [
+          "lamp_scope"
+        ]
+      },
+      "issuable": false
+    }
+  },
+  {
+    "action": "stage-alley-notice-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "verified-edition",
+      "expected_generation": 2,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "第 7 版居民图例键",
+            "quotation": "街道勘对后重新登记图例，图例标识为 L41、L42、L47。",
+            "kind": "diagram-key",
+            "district": "mill-quarter",
+            "alley": "orchard-lane",
+            "aliases": [
+              "果园里 4 弄",
+              "orchard 4 lane"
+            ],
+            "campaign": "autumn-notices",
+            "notice": 7,
+            "lamps": [
+              "L41",
+              "L42",
+              "L47"
+            ],
+            "recorded_count": 3,
+            "hours": [
+              1210,
+              1258
+            ]
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "publish-alley-notice-edition",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "verified-edition",
+      "expected_generation": 2
+    },
+    "expect": {
+      "generation": 3
+    }
+  },
+  {
+    "action": "record-evidence-diagnostic",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1,
+      "check": "reference-reconciliation"
+    },
+    "expect": {
+      "diagnostic": {
+        "metric": "notice-diagram-lamp-reconciliation",
+        "expected": {
+          "affected_lamps": 3,
+          "window_variants": 1
+        },
+        "observed": {
+          "notice_lamps": 3,
+          "diagram_lamps": 3,
+          "shared_lamps": 3,
+          "notice_only": [],
+          "diagram_only": [],
+          "window_variants": 1
+        },
+        "failed": []
+      },
+      "issuable": true
+    }
+  },
+  {
+    "action": "diagnostic-run-history",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "check": "reference-reconciliation"
+    },
+    "expect": {
+      "runs": [
+        {
+          "generation": 3,
+          "state": "resident_notice_ready"
+        },
+        {
+          "generation": 2,
+          "state": "lamp_register_mismatch"
+        }
+      ]
+    }
+  },
+  {
+    "action": "refine-evidence-question",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "expected_turn": 1,
+      "change": {
+        "words": "精确引用"
+      }
+    },
+    "expect": {
+      "turn": 2,
+      "decision": {
+        "state": "resident_notice_ready",
+        "issuable": true,
+        "notice": 7,
+        "lamp": "L42",
+        "alley": "orchard-lane",
+        "hours": [
+          1210,
+          1258
+        ],
+        "during_notice": true,
+        "diagnostic": {
+          "metric": "notice-diagram-lamp-reconciliation",
+          "expected": {
+            "affected_lamps": 3,
+            "window_variants": 1
+          },
+          "observed": {
+            "notice_lamps": 3,
+            "diagram_lamps": 3,
+            "shared_lamps": 3,
+            "notice_only": [],
+            "diagram_only": [],
+            "window_variants": 1
+          },
+          "failed": []
+        }
+      }
+    }
+  },
+  {
+    "action": "prepare-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "verified-copy",
+      "turn": 2
+    },
+    "expect": {
+      "status": "pending"
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "verified-copy"
+    },
+    "expect": {
+      "status": "issued",
+      "edition": "verified-edition"
+    }
+  },
+  {
+    "action": "revoke-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "expected_epoch": 1
+    },
+    "expect": {
+      "epoch": 2
+    }
+  },
+  {
+    "action": "read-current-evidence",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1
+    },
+    "error": 403
+  }
+]
