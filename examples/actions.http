@@ -275,3 +275,88 @@ Content-Type: application/json
     "hour": 1224
   }
 }
+
+###
+
+# 7. 核查交班卷：登记三班差灯根数
+POST {{base}}/v1/actions/record-shift-check
+Content-Type: application/json
+
+{
+  "shift": 1,
+  "lamps": 3
+}
+
+###
+
+POST {{base}}/v1/actions/record-shift-check
+Content-Type: application/json
+
+{
+  "shift": 2,
+  "lamps": 9
+}
+
+###
+
+POST {{base}}/v1/actions/record-shift-check
+Content-Type: application/json
+
+{
+  "shift": 3,
+  "lamps": 2
+}
+
+###
+
+# 8. 切两格交班纸，返回选定分格、总工与再减一根的代价
+POST {{base}}/v1/actions/cut-handover-scroll
+Content-Type: application/json
+
+{
+  "scroll": "night-roll",
+  "cells": 2
+}
+
+###
+
+# 9. 按班号回读所属格的范围
+POST {{base}}/v1/actions/read-handover-cell
+Content-Type: application/json
+
+{
+  "shift": 2
+}
+
+###
+
+# 10. 窗口受理查灯申请
+POST {{base}}/v1/actions/submit-lamp-request
+Content-Type: application/json
+
+{
+  "request": "lamp-req-1",
+  "shift": 2,
+  "threshold": 5
+}
+
+###
+
+# 11. 迟到原单以实数为准
+POST {{base}}/v1/actions/receive-original-sheet
+Content-Type: application/json
+
+{
+  "shift": 2,
+  "lamps": 4
+}
+
+###
+
+# 12. 凭申请号回查窗口当时依据与现在结论
+POST {{base}}/v1/actions/inspect-lamp-request
+Content-Type: application/json
+
+{
+  "request": "lamp-req-1"
+}
